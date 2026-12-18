@@ -1,4 +1,3 @@
-# Put your game here
+# Bubble Pop Galaxy source
 
-1. In Google AI Studio: Code > Export > Download as .zip file.
-2. Upload that ZIP file into this `game` folder (Add file > Upload files). No need to extract it.
+Extract `Bubble-Pop-Galaxy.zip` here for local development. See the [project instructions](../README.md) for tests and packaging. Download `Play-Bubble-Pop-Galaxy.html` to play offline.
