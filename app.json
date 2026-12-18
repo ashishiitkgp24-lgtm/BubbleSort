@@ -1,9 +1,9 @@
 {
-  "appName": "Color Sort Mania",
-  "packageId": "com.yourname.colorsort",
-  "versionCode": 1,
-  "versionName": "1.0.0",
-  "backgroundColor": "#0E1330",
+  "appName": "Bubble Pop Galaxy",
+  "packageId": "com.ashishsharma.bubblepopgalaxy.tutorial",
+  "versionCode": 10,
+  "versionName": "1.9.0-tutorial",
+  "backgroundColor": "#190B30",
   "privacyUrl": "",
   "configUrl": ""
 }

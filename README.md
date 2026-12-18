@@ -1,25 +1,43 @@
-# Game Builder (free Android APK + AAB with AdMob)
+# Bubble Pop Galaxy
 
-Turn a game made in Google AI Studio into an Android app with AdMob ads. No Android Studio, no PC setup: GitHub builds it for free.
+[Download the offline game](https://github.com/ashishiitkgp24-lgtm/BubbleSort/raw/refs/heads/main/game/Play-Bubble-Pop-Galaxy.html) · [Download the source](https://github.com/ashishiitkgp24-lgtm/BubbleSort/raw/refs/heads/main/game/Bubble-Pop-Galaxy.zip) · [Android builds](https://github.com/ashishiitkgp24-lgtm/BubbleSort/actions/workflows/build.yml)
 
-## Files for you (folder `prompts`)
-- `1_AI_Studio_Prompt_Color_Sort.txt`: copy and paste into Google AI Studio (Build) to make the Color Sort game.
-- `File_For_Claude_-_Game_Maker_Helper.md`: attach to Claude (claude.ai) to make ANY other game prompt and to get help with every step and problem.
+Open the downloaded HTML in a modern browser. Aim and release to match three or more bubbles. Check the objective before spending your last shot. On marked boards you need to free every target, even if your score already qualifies for three stars.
 
-## Steps
-1. **Use this template** > Create a new repository (Private).
-2. Upload the ZIP from AI Studio (Code > Export > Download as .zip) into the `game` folder. No need to extract it.
-3. Edit `app.json`: app name, package id (`com.yourname.gamename`, never change it later), version.
-4. Edit `admob.json`: your AdMob **App ID**, **Banner ID**, **Rewarded ID** (Interstitial optional). `"testAds": true` shows only test ads (emulator testing); set it to `false` for real ads.
-5. Optional: upload your own `icon.png` (1024x1024).
-6. Actions > **Build App** > Run workflow. After about 10 minutes download:
-   - `app-release-apk` for your phone
-   - `app-release-aab` for Google Play
-   - `signing-key-backup` (first build only): save it in Google Drive. Keep this repository **Private**.
+Adventure has 200 levels. Daily puzzles and Endless mode are also available offline. Saves stay on the device. Browser saves for local files can depend on the browser and file location.
 
-## Update the app
-Change the game files, increase `versionCode` in `app.json` (1 > 2 > 3...), run **Build App** again.
+## What changed in 1.9.0
 
-## Ads go live
-For real players set `"testAds": false` and build a new version. Real ads show even without Google Play; after the app is on Google Play and linked in AdMob, the fill rate is much higher.
-Never click your own real ads.
+- All 128 marked boards now have different target layouts. Previously every one placed a goal in the upper-left corner.
+- The last target has a contrasting ring. Shot previews and the end screen explain what remains.
+- Fine aim lets you line up a shot, adjust left or right, swap bubble colors and press Shoot. Done restores normal aiming.
+- The swap button keeps its tap area during animations. Leaving with a newly activated Guide asks for confirmation.
+- Earlier boards remain available for existing saves and retries.
+
+The same automated strategy at 0.01-radian intervals cleared 198 of 200 boards, including 49 of the last 50. It missed levels 150 and 180. Both have verified winning routes. These results measure a simulated player. Physical touchscreen testing is still needed.
+
+## Run from source
+
+The ZIP in `game/` contains TypeScript, level data, tests, the Android host, bundled fonts and their licenses. From a clean checkout with Node 24 and Python 3 installed, run
+
+```sh
+cd game
+unzip Bubble-Pop-Galaxy.zip
+npm ci
+npm test
+npm run test:release
+npm run build
+npm run dev
+```
+
+With Chrome installed, run `PLAYWRIGHT_CHANNEL=chrome npm run test:e2e`. To create the standalone file, run `npm run build:preview`. The output is in `releases/`. Update the source ZIP and the matching HTML together when publishing changes. Exclude dependencies, builds, evidence, environment files and keys.
+
+## Android test build
+
+Open **Actions → Build App → Run workflow** or update the source ZIP on main. Download the artifact from a successful run. It contains a test APK for Android 8 or later, its SHA-256 checksum, the offline HTML and an unsigned Android App Bundle.
+
+The workflow uses the game's Android host with ads disabled and no internet permission. It has read-only repository access. Each runner generates a temporary test key. APKs from separate runs may require uninstalling the previous test app, which erases its local progress. The unsigned bundle needs a publisher identity, release signing and store readiness checks before distribution.
+
+To build locally, set `BPG_JDK` to JDK 17, `BPG_ANDROID_SDK` to an SDK with platform 36 and build tools 35.0.0, and `BPG_BUNDLETOOL` to bundletool 1.18.3. Run `npm run build:aab` from the extracted game directory. This also builds and verifies the test APK.
+
+The original template's `builder/` and `prompts/` are unused. App identity and permissions come from `android/AndroidManifest.xml` inside the source ZIP.
